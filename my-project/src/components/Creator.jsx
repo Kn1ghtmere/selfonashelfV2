@@ -67,12 +67,7 @@ export default function Creator({ onExit }) {
             Preview
         </button>
 
-         <button
-         onClick={() => exportShelf(shelf)}
-         className="rounded bg-parchment px-3 py-1.5 text-wood-ink">
-            Export
-         
-         </button>
+        
          </div>
 
          <ShelfView
