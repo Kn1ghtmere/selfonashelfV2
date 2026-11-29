@@ -91,7 +91,7 @@ export default function Creator({ onExit }) {
             },
             onAddShelf: addShelf,
             onDeleteShelf: (s) => {
-                if (s.items.length && !window.confirm('Delete this shelf and its ${s.items.length} items(s)?')) return
+                if (s.items.length && !window.confirm(`Delete this shelf and its ${s.items.length} items(s)?`)) return
                 setSelectedId(null)
                 removeShelf(s.id)
             },
