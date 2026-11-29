@@ -6,6 +6,7 @@ import {emptyShelf} from '../data/emptyShelf'
 import {itemTypes} from '../itemTypes'
 import {exportShelf} from '../lib/exportShelf'
 import IconPicker from './IconPicker'
+import BannerSettings from './BannerSettings'
 
 const newItem = () => ({
     type: 'image',
@@ -25,6 +26,7 @@ export default function Creator({ onExit }) {
     const [selectedId, setSelectedId] = useState(null)
     const [pickingIcon, setPickingIcon] = useState(false)
     const [previewing, setPreviewing] = useState(false)
+    const [adjustingBanner, setAdjustingBanner] = useState(false)
 
     const selected = shelf.shelves.flatMap((s) => s.items).find((i) => i.id === selectedId)
     if (previewing) {
@@ -57,10 +59,18 @@ export default function Creator({ onExit }) {
          </button>
 
         <button
+        onClick={() => setAdjustingBanner((v) => !v)}
+        className="rounded bg-parchment px-3 py-1.5 text-wood-ink"
+        > 
+        Banner Layout
+        </button>
+
+        <button
         onClick={() => {
             setSelectedId(null)
             setPickingIcon(false)
             setPreviewing(true)
+            setAdjustingBanner(false)
         }}
         className="rounded bg-parchment px-3 py-1.5 text-wood-ink"
         >
@@ -102,6 +112,14 @@ export default function Creator({ onExit }) {
             value={shelf.banner?.icon ?? ''}
             onPick={(key) => updateShelf({ banner: { ...shelf.banner , icon:key}})}
             onClose={() => setPickingIcon(false)}
+            />
+         )}
+
+         {adjustingBanner && (
+            <BannerSettings
+            banner={shelf.banner}
+            onChange={(layout) => updateShelf({ banner: { ...shelf.banner, layout}})}
+            onClose={() => setAdjustingBanner(false)}
             />
          )}
 
