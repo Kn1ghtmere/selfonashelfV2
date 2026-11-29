@@ -24,14 +24,49 @@ export default function Creator({ onExit }) {
 
     const [selectedId, setSelectedId] = useState(null)
     const [pickingIcon, setPickingIcon] = useState(false)
-    const selected = shelf.shelves.flatMap((s) => s.items).find((i) => i.id === selectedId)
+    const [previewing, setPreviewing] = useState(false)
 
+    const selected = shelf.shelves.flatMap((s) => s.items).find((i) => i.id === selectedId)
+    if (previewing) {
+        return (
+            <>
+            <div className="fixed bottom-4 left-4 z-40 flex gap-2">
+                <button
+                onClick={() => setPreviewing(false)}
+                className="rounded bg-parchment px-3 py-1.5 text-wood-ink"
+                >
+                    ← Keep editing
+                </button>
+                <button
+                    onClick={() => exportShelf(shelf)}
+                    className="rounded bg-parchment px-3 py-1.5 text-wood-ink"
+                    >
+                    Export
+                </button>
+            </div>
+
+                <ShelfView shelf={shelf} />
+            </>
+        )
+    }
     return (
         <>
         <div className="fixed bottom-4 left-4 z-40 flex gap-2">
         <button onClick={onExit} className="rounded bg-parchment px-3 py-1.5 text-wood-ink">
          ← Back
          </button>
+
+        <button
+        onClick={() => {
+            setSelectedId(null)
+            setPickingIcon(false)
+            setPreviewing(true)
+        }}
+        className="rounded bg-parchment px-3 py-1.5 text-wood-ink"
+        >
+            Preview
+        </button>
+
          <button
          onClick={() => exportShelf(shelf)}
          className="rounded bg-parchment px-3 py-1.5 text-wood-ink">
