@@ -16,10 +16,10 @@ export default function Banner({ banner, editing, onChange, onPickIcon }) {
                 onClick={onPickIcon}
                 className="h-14 shrink-0 rounded border border-dashed border-wood-ink/60 px-2 text-xs"
                 >
-                    {iconSrc ? <img src={iconSrc} alt="" className="h-full w-auto" /> : 'icon' }
+                    {iconSrc ? <img src={iconSrc} alt="" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = 'none')} className="h-full w-auto" /> : 'icon' }
                 </button>
                 ) : (
-                    iconSrc && <img src={iconSrc} alt="" className="h-14 w-auto shrink-0" />
+                    iconSrc && <img src={iconSrc} alt="" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = 'none')} className="h-14 w-auto shrink-0" />
                 )}
 
                 <EditableText

@@ -1,5 +1,6 @@
 import Modal from './Modal'
 import { icons } from '../data/icons'
+import CustomIconField from './CustomIconField'
 
 export default function IconPicker({ value, onPick, onClose }) {
   const choose = (key) => {
@@ -28,6 +29,7 @@ export default function IconPicker({ value, onPick, onClose }) {
             </button>
           ))}
         </div>
+        <CustomIconField value={value} onPick={choose} />
       </div>
     </Modal>
   )
