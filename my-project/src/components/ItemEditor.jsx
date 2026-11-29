@@ -4,6 +4,7 @@ import { itemTypes } from '../itemTypes'
 import PoemEditor from './PoemEditor'
 import { isSafeImage } from '../lib/validate'
 import BookEditor from './BookEditor'
+import CustomIconField from './CustomIconField'
 
 
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
@@ -48,6 +49,7 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
               </button>
             ))}
           </div>
+          <CustomIconField value={item.icon} onPick={(icon) => onChange({ icon })} />
         </div>
 
         <label className="block">
