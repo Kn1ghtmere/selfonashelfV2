@@ -51,7 +51,11 @@ export function useShelf(initial, storageKey) {
     }))
 
 
+  const removeShelf = (shelfId) =>
+    setShelf((s) => ({ ...s, shelves: s.shelves.filter((sh) => sh.id !== shelfId)}))
+
+
   const updateShelf = (changes) => setShelf((s) => ({ ...s, ...changes}))
 
-  return { shelf, addItem, updateItem, removeItem, addShelf, updateShelf }
+  return { shelf, addItem, updateItem, removeItem, addShelf, updateShelf, removeShelf }
 }

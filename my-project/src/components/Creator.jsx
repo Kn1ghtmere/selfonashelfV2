@@ -17,7 +17,7 @@ const newItem = () => ({
 })
 
 export default function Creator({ onExit }) {
-    const { shelf, addItem, updateItem, removeItem, addShelf, updateShelf } = useShelf(
+    const { shelf, addItem, updateItem, removeItem, addShelf, updateShelf, removeShelf } = useShelf(
         emptyShelf,
         'selfonashelf:mine',
 
@@ -90,6 +90,11 @@ export default function Creator({ onExit }) {
                 setSelectedId(id)
             },
             onAddShelf: addShelf,
+            onDeleteShelf: (s) => {
+                if (s.items.length && !window.confirm('Delete this shelf and its ${s.items.length} items(s)?')) return
+                setSelectedId(null)
+                removeShelf(s.id)
+            },
             onShelfChange: updateShelf,
             onPickBannerIcon: () => setPickingIcon(true),
          }}

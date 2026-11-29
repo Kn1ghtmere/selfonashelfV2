@@ -53,12 +53,21 @@ export default function ShelfView({ shelf,editor }) {
 
         <div className="flex w-full max-w-3xl flex-col gap-6">
           {shelf.shelves.map((s) => (
-            <Shelf
-            key={s.id}
-            items={s.items}
-            onOpen={editor ? editor.onSelect : handleOpen }
-            onAdd={editor ? () => editor.onAdd(s.id) : undefined}
-            />
+            <div key={s.id}>
+              <Shelf
+              items={s.items}
+              onOpen={editor ? editor.onSelect : handleOpen}
+              onAdd={editor ? () => editor.onAdd(s.id) : undefined}
+              />
+              {editor && (
+                <button
+                  onClick={() => editor.onDeleteShelf(s)}
+                  className="mt-1.5 text-xs uppercase tracking-widest text-wood-ink/70 underline"
+                >
+                  Delete shelf
+                </button>
+                )}
+            </div>
           ))}
 
           
