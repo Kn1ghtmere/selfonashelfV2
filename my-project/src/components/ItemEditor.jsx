@@ -5,6 +5,8 @@ import PoemEditor from './PoemEditor'
 import { isSafeImage } from '../lib/validate'
 import BookEditor from './BookEditor'
 import CustomIconField from './CustomIconField'
+import UrlEditor from './UrlEditor'
+
 
 
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
@@ -91,6 +93,14 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
 
         {item.type === 'book' && (
           <BookEditor content={item.content} onChange={(content) => onChange({ content })} />
+        )}
+
+        {(item.type === 'link' || item.type === 'embed') && (
+          <UrlEditor
+          type={item.type}
+          content={item.content}
+          onChange={(content) => onChange({content})}
+          />
         )}
 
         <div className="flex justify-between">

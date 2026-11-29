@@ -4,11 +4,21 @@ import Modal from './Modal'
 import ModalContent from './ModalContent'
 import EditableText from './EditableText'
 import Banner from './Banner'
-
+import { itemTypes } from '../itemTypes'
+import { isHttps } from '../lib/validate'
 
 
 export default function ShelfView({ shelf,editor }) {
   const [openItem, setOpenItem] = useState(null)
+
+  const handleOpen = (item) => {
+    const mode = item.behavior?.open ?? itemTypes[item.type]?.open ?? 'modal'
+    if (mode === 'tab' && isHttps(item.content?.url)) {
+      window.open(item.content.url, '_blank', 'noopener,noreferrer')
+      return
+    }
+    setOpenItem(item)
+  }
 
   return (
     <div className="flex min-h-screen flex-col font-serif">
@@ -46,7 +56,7 @@ export default function ShelfView({ shelf,editor }) {
             <Shelf
             key={s.id}
             items={s.items}
-            onOpen={editor ? editor.onSelect : setOpenItem }
+            onOpen={editor ? editor.onSelect : handleOpen }
             onAdd={editor ? () => editor.onAdd(s.id) : undefined}
             />
           ))}
