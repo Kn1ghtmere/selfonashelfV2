@@ -6,12 +6,15 @@ import EditableText from './EditableText'
 import Banner from './Banner'
 import { itemTypes } from '../itemTypes'
 import { isHttps } from '../lib/validate'
+import { playSound } from '../lib/playSound'
 
 
 export default function ShelfView({ shelf,editor }) {
   const [openItem, setOpenItem] = useState(null)
 
+
   const handleOpen = (item) => {
+    playSound(item.behavior?.sound)
     const mode = item.behavior?.open ?? itemTypes[item.type]?.open ?? 'modal'
     if (mode === 'tab' && isHttps(item.content?.url)) {
       window.open(item.content.url, '_blank', 'noopener,noreferrer')

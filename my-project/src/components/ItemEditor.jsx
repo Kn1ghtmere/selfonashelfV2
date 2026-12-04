@@ -6,6 +6,7 @@ import { isSafeImage } from '../lib/validate'
 import BookEditor from './BookEditor'
 import CustomIconField from './CustomIconField'
 import UrlEditor from './UrlEditor'
+import SoundField from './SoundField'
 
 
 
@@ -37,6 +38,11 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
             className={field}
           />
         </label>
+
+        <SoundField
+          value={item.behavior?.sound ?? ''}
+          onChange={(sound) => onChange({ behavior: { ...item.behavior, sound }})}
+        />
 
         <div>
           <span className="text-sm">Icon</span>
