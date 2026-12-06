@@ -30,8 +30,8 @@ export default function EmbedResizer({ content, title, onSave, onClose }) {
         const d = drag.current
         if (!d) return
         setSize({
-            w: clamp(d.w + e.clientX - d.x, MIN_W, maxW()),
-            h: clamp(d.h + e.clientY - d.y, MIN_H, maxH()),
+            w: clamp(d.w + 2 * (e.clientX - d.x), MIN_W, maxW()),
+            h: clamp(d.h + 2 * (e.clientY - d.y), MIN_H, maxH()),
         })
     }
 
@@ -42,8 +42,8 @@ export default function EmbedResizer({ content, title, onSave, onClose }) {
 
     return (
         <Modal onClose={onClose}>
-            <div className="absolute left-6 top-6">
-                <div className="mb-2 flex items-center gap-3 text-sm text-parchment">
+            <div style={{ width: size.w }}>
+                <div className="mb-2 flex flex-wrap items-center gap-3 text-sm text-parchment">
                     <span>{size.w} x {size.h}</span>
                     <button
                         onClick={() => {
