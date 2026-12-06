@@ -21,7 +21,7 @@ export default function ShelfItem({ item, onOpen }) {
             onFocus={showTip}
             onBlur={() => setTip(null)}
             aria-label={label}
-            className="group h-16 shrink-0 cursor-pointer md:h-20"
+            className="group h-[clamp(3rem,14vw,5rem)] max-w-full shrink-0 cursor-pointer"
         >
             <img
                 src={resolveIcon(item.icon)}
@@ -31,7 +31,7 @@ export default function ShelfItem({ item, onOpen }) {
                     e.currentTarget.onerror = null
                     e.currentTarget.src = icons.book
                 }}
-                className="h-full w-auto transition-transform duration-200 group-hover:-translate-y-1.5"
+                className="h-full w-auto max-w-full object-contain transition-transform duration-200 group-hover:-translate-y-1.5"
                 />
 
                 {tip && label && (
