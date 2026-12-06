@@ -7,7 +7,9 @@ import BookEditor from './BookEditor'
 import CustomIconField from './CustomIconField'
 import UrlEditor from './UrlEditor'
 import SoundField from './SoundField'
-
+import { useState } from 'react'
+import EmbedResizer from './EmbedResizer'
+import { toEmbedUrl } from '../lib/embedUrl'
 
 
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
@@ -16,8 +18,10 @@ const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-
 export default function ItemEditor({ item, onChange, onDelete, onClose }) {
   const src = item.content?.src ?? ''
   const okSrc = isSafeImage(src)
+  const [resizing, setResizing] = useState(false)
   return (
-    <Modal onClose={onClose}>
+    <>
+    <Modal onClose={resizing ? () => {} : onClose}>
       <div className="max-h-[85vh] w-[90vw] max-w-md space-y-4 overflow-y-auto rounded bg-parchment p-6 text-wood-ink shadow-2xl">
         <label className="block">
           <span className="text-sm">Title</span>
@@ -109,6 +113,15 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
           />
         )}
 
+        {item.type === 'embed' && toEmbedUrl(item.content?.url) && (
+          <button
+            onClick={() => setResizing(true)}
+            className="rounded border border-shelf-edge px-3 py-1.5 text-sm"
+          >
+            Resize embed..
+          </button>
+        )}
+
         <div className="flex justify-between">
           <button onClick={onDelete} className="rounded px-3 py-1.5 text-red-900 underline">
             Delete
@@ -119,5 +132,19 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
         </div>
       </div>
     </Modal>
+
+    {resizing && (
+      <EmbedResizer
+        content={item.content}
+        title={item.title}
+        onSave={(width, height) =>
+          onChange({ content: { ...item.content, width, height } })
+        }
+        onClose={() => setResizing(false)}
+        />
+    )}
+
+    
+    </>
   )
 }
