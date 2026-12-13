@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { icons, resolveIcon } from '../data/icons'
 
-export default function ShelfItem({ item, onOpen, editing = false }) {
+export default function ShelfItem({ item, onOpen, editing = false, open = false }) {
     const [tip, setTip] = useState(null)
     const [badAlt, setBadAlt] = useState(null)
     const [clicked, setClicked] = useState(false)
@@ -10,6 +10,7 @@ export default function ShelfItem({ item, onOpen, editing = false }) {
     const altResolved = item.behavior?.altIcon ? resolveIcon(item.behavior.altIcon) : null
     const altSrc = altResolved && altResolved !== badAlt ? altResolved : null
     const onClickMode = item.behavior?.altOn === 'click'
+    const onOpenMode = item.behavior?.altOn === 'open'
 
     const showTip = (e) => {
         const r = e.currentTarget.getBoundingClientRect()
@@ -21,6 +22,9 @@ export default function ShelfItem({ item, onOpen, editing = false }) {
     if (altSrc && onClickMode) {
         baseFx = clicked ? 'opacity-0' : ''
         altFx = clicked ? 'opacity-100' : 'opacity-0'
+    } else if (altSrc && onOpenMode) {
+        baseFx = open ? 'opacity-0' : ''
+        altFx = open ? 'opacity-100' : 'opacity-0'
     } else if (altSrc) {
         baseFx = 'group-hover:opacity-0 group-focus-visible:opacity-0'
         altFx = 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
@@ -51,9 +55,7 @@ export default function ShelfItem({ item, onOpen, editing = false }) {
                     e.currentTarget.onerror = null
                     e.currentTarget.src = icons.book
                 }}
-                className={`h-full w-auto max-w-full object-contain transition-opacity duration-300 ${ 
-                    altSrc ? 'group-hover:opacity-0 group-focus-visible:opacity-0' : ''
-                }`}
+                className={`h-full w-auto max-w-full object-contain transition-opacity duration-300 ${baseFx}`}
                 />
 
                 {altSrc && (
@@ -63,7 +65,7 @@ export default function ShelfItem({ item, onOpen, editing = false }) {
                         aria-hidden="true"
                         referrerPolicy="no-referrer"
                         onError={() => setBadAlt(altSrc)}
-                        className="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                        className={`absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 ${altFx}`}
                     />
                 )}
             </span>

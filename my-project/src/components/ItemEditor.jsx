@@ -88,10 +88,11 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
                 >
                   <option value="hover">Hover</option>
                   <option value="click">Click (toggles)</option>
+                  <option value="open">While popup is open</option>
                 </select>
               </label>
             )}
-
+                      
 
         </div>
 

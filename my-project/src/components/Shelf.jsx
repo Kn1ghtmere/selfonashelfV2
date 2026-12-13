@@ -5,7 +5,7 @@ const PAD_TOP = 22
 const PAD_BOTTOM = 10
 const SIZE = 'h-[clamp(3rem,14vw,5rem)]'
 
-export default function Shelf({ items, onOpen, onAdd }) {
+export default function Shelf({ items, onOpen, onAdd, openId }) {
     const listRef = useRef(null)
     const [rows, setRows] = useState([])
     const hasAdd = !!onAdd 
@@ -60,7 +60,7 @@ export default function Shelf({ items, onOpen, onAdd }) {
                 className={`relative flex flex-wrap items-end gap-x-3 gap-y-14 px-5 b-2.5 pt-[22px] ${empty ? 'min-h-28' : ''}`}
                 >
                     {items.map((item) => (
-                        <ShelfItem key={item.id} item={item} onOpen={onOpen} editing={hasAdd} />
+                        <ShelfItem key={item.id} item={item} onOpen={onOpen} editing={hasAdd} open={open.id === openId} />
                     ))}
                     {onAdd && (
                         <button
