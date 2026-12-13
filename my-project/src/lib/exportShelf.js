@@ -45,7 +45,13 @@ export async function exportShelf(shelf) {
     banner: shelf.banner && { ...shelf.banner, icon: resolveIcon(shelf.banner.icon)},
     shelves: shelf.shelves.map((s) => ({
       ...s,
-      items: s.items.map((it) => ({ ...it, icon: resolveIcon(it.icon) })),
+       items: s.items.map((it) => ({
+        ...it,
+        icon: resolveIcon(it.icon),
+        behavior: it.behavior?.altIcon
+          ? { ...it.behavior, altIcon: resolveIcon(it.behavior.altIcon) }
+          : it.behavior,
+      })),
     })),
   }
 

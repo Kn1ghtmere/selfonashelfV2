@@ -10,6 +10,7 @@ import SoundField from './SoundField'
 import { useState } from 'react'
 import EmbedResizer from './EmbedResizer'
 import { toEmbedUrl } from '../lib/embedUrl'
+import IconSelect from './IconSelect'
 
 
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
@@ -43,6 +44,9 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
           />
         </label>
 
+
+        
+
         <SoundField
           value={item.behavior?.sound ?? ''}
           onChange={(sound) => onChange({ behavior: { ...item.behavior, sound }})}
@@ -63,7 +67,14 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
           </div>
           <CustomIconField value={item.icon} onPick={(icon) => onChange({ icon })} />
         </div>
-
+        <div>
+                  <span className="text-sm">Hover icon (optional tho)</span>
+                  <IconSelect
+                  value={item.behavior?.altIcon}
+                  allowNone
+                  onPick={(altIcon) => onChange({ behavior: { ...item.behavior, altIcon }})}
+                />
+        </div>
         <label className="block">
           <span className="text-sm">Opens as</span>
           <select
