@@ -1,23 +1,36 @@
 import { useState } from 'react'
 import { icons, resolveIcon } from '../data/icons'
 
-export default function ShelfItem({ item, onOpen }) {
+export default function ShelfItem({ item, onOpen, editing = false }) {
     const [tip, setTip] = useState(null)
     const [badAlt, setBadAlt] = useState(null)
+    const [clicked, setClicked] = useState(false)
 
     const label = item.behavior?.tooltip || item.title 
     const altResolved = item.behavior?.altIcon ? resolveIcon(item.behavior.altIcon) : null
     const altSrc = altResolved && altResolved !== badAlt ? altResolved : null
+    const onClickMode = item.behavior?.altOn === 'click'
 
     const showTip = (e) => {
         const r = e.currentTarget.getBoundingClientRect()
         setTip({ x: r.left + r.width / 2, y: r.top })
     }
 
+    let baseFx = ''
+    let altFx = 'opacity-0'
+    if (altSrc && onClickMode) {
+        baseFx = clicked ? 'opacity-0' : ''
+        altFx = clicked ? 'opacity-100' : 'opacity-0'
+    } else if (altSrc) {
+        baseFx = 'group-hover:opacity-0 group-focus-visible:opacity-0'
+        altFx = 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+    }
+
     return (
         <button
             onClick={() => {
                 setTip(null)
+                if (!editing && altSrc && onClickMode) setClicked((v) => !v)
                 onOpen(item)
             }}
             onMouseEnter={showTip}
@@ -25,6 +38,7 @@ export default function ShelfItem({ item, onOpen }) {
             onFocus={showTip}
             onBlur={() => setTip(null)}
             aria-label={label}
+            aria-pressed={altSrc && onClickMode? clicked : undefined}
             className="group h-[clamp(3rem,14vw,5rem)] max-w-full shrink-0 cursor-pointer"
         >
         

@@ -67,14 +67,35 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
           </div>
           <CustomIconField value={item.icon} onPick={(icon) => onChange({ icon })} />
         </div>
+        
         <div>
-                  <span className="text-sm">Hover icon (optional tho)</span>
-                  <IconSelect
-                  value={item.behavior?.altIcon}
-                  allowNone
-                  onPick={(altIcon) => onChange({ behavior: { ...item.behavior, altIcon }})}
-                />
+          <span className="text-sm">Second icon (optional tho)</span>
+          <IconSelect
+            value={item.behavior?.altIcon}
+            allowNone
+            onPick={(altIcon) => onChange({ behavior: { ...item.behavior, altIcon }})}
+        />
+
+            {item.behavior?.altIcon && (
+              <label className="mt-2 block">
+                <span className="text-sm">Swap to it on</span>
+                <select
+                  value={item.behavior?.altOn ?? 'hover'}
+                  onChange={(e) =>
+                    onChange({ behavior: { ...item.behavior, altOn: e.target.value }})
+                  }
+                  className={field}
+                >
+                  <option value="hover">Hover</option>
+                  <option value="click">Click (toggles)</option>
+                </select>
+              </label>
+            )}
+
+
         </div>
+
+        
         <label className="block">
           <span className="text-sm">Opens as</span>
           <select

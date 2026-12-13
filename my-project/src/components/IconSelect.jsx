@@ -2,7 +2,7 @@ import { icons, resolveIcon } from '../data/icons'
 import CustomIconField from './CustomIconField'
 
 export default function IconSelect({ value, onPick, allowNone = false }) {
-    const on = 'border-wood-ink bg-white60'
+    const on = 'border-wood-ink bg-white/60 ring-2 ring-wood-ink'
     const off = 'border-shelf-edge'
 
     return (
@@ -22,7 +22,7 @@ export default function IconSelect({ value, onPick, allowNone = false }) {
                         key={key}
                         type="button"
                         onClick={() => onPick(key)}
-                        className={`h-12 rounded border p-1 $(value === key ? on : off)`}
+                        className={`h-12 rounded border p-1 ${value === key ? on : off}`}
                     >
                         <img src={resolveIcon(key)} alt={key} className="h-full w-auto" />
                     </button>
