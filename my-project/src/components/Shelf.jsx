@@ -60,7 +60,7 @@ export default function Shelf({ items, onOpen, onAdd, openId }) {
                 className={`relative flex flex-wrap items-end gap-x-3 gap-y-14 px-5 b-2.5 pt-[22px] ${empty ? 'min-h-28' : ''}`}
                 >
                     {items.map((item) => (
-                        <ShelfItem key={item.id} item={item} onOpen={onOpen} editing={hasAdd} open={open.id === openId} />
+                        <ShelfItem key={item.id} item={item} onOpen={onOpen} editing={hasAdd} open={open.id != null && item.id === openId}  />
                     ))}
                     {onAdd && (
                         <button

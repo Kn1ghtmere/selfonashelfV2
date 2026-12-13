@@ -65,7 +65,7 @@ export default function ShelfItem({ item, onOpen, editing = false, open = false 
                         aria-hidden="true"
                         referrerPolicy="no-referrer"
                         onError={() => setBadAlt(altSrc)}
-                        className={`absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300 ${altFx}`}
+                        className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${altFx}`}
                     />
                 )}
             </span>
