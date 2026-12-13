@@ -16,7 +16,7 @@ import IconSelect from './IconSelect'
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
 
 
-export default function ItemEditor({ item, onChange, onDelete, onClose }) {
+export default function ItemEditor({ item, onChange, onDelete, onClose, onMove, canMoveLeft, canMoveRight }) {
   const src = item.content?.src ?? ''
   const okSrc = isSafeImage(src)
   const [resizing, setResizing] = useState(false)
@@ -154,6 +154,29 @@ export default function ItemEditor({ item, onChange, onDelete, onClose }) {
             Resize embed..
           </button>
         )}
+
+        <div className="flex items-center gap-2 text-sm">
+          <span>Position on shelf</span>
+          <button
+            onClick={() => onMove(-1)}
+            disabled={!canMoveLeft}
+            className="rounded border border-shelf-edge px-3 py-1 disabled:opacity-30"
+        >
+          ←
+        </button>
+        <button
+          onClick={() => onMove(1)}
+          disabled={!canMoveRight}
+          className="rounded border border-shelf-edge px-3 py-1 disabled:opacity-30"
+        >
+          →
+            
+        </button>
+        </div>
+
+
+
+
 
         <div className="flex justify-between">
           <button onClick={onDelete} className="rounded px-3 py-1.5 text-red-900 underline">

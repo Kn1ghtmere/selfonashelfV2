@@ -17,13 +17,18 @@ const newItem = () => ({
 })
 
 export default function Creator({ onExit }) {
-    const { shelf, addItem, updateItem, removeItem, addShelf, updateShelf, removeShelf } = useShelf(
+    const { shelf, addItem, updateItem, removeItem, addShelf, updateShelf, removeShelf, moveItem } = useShelf(
         emptyShelf,
         'selfonashelf:mine',
+        
 
     )
 
     const [selectedId, setSelectedId] = useState(null)
+    const selectedShelf = shelf.shelves.find((s) => s.items.some((i) => i.id === selectedId))
+    const selectedIndex = selectedShelf
+        ? selectedShelf.items.findIndex((i) => i.id === selectedId)
+        : -1
     const [pickingIcon, setPickingIcon] = useState(false)
     const [previewing, setPreviewing] = useState(false)
     const [adjustingBanner, setAdjustingBanner] = useState(false)
@@ -109,6 +114,9 @@ export default function Creator({ onExit }) {
                 setSelectedId(null)
             }}
             onClose={() => setSelectedId(null)}
+            onMove={(dir) => moveItem(selected.id, dir)}
+            canMoveLeft={selectedIndex > 0}
+            canMoveRight={selectedShelf ? selectedIndex < selectedShelf.items.length -1 : false}
             />
          )}
 
