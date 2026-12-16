@@ -16,7 +16,7 @@ import IconSelect from './IconSelect'
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
 
 
-export default function ItemEditor({ item, onChange, onDelete, onClose, onMove, canMoveLeft, canMoveRight }) {
+export default function ItemEditor({ item, onChange, onDelete, onClose, onMove, canMoveLeft, canMoveRight, onMoveShelf, canMoveUp, canMoveDown }) {
   const src = item.content?.src ?? ''
   const okSrc = isSafeImage(src)
   const [resizing, setResizing] = useState(false)
@@ -156,10 +156,11 @@ export default function ItemEditor({ item, onChange, onDelete, onClose, onMove, 
         )}
 
         <div className="flex items-center gap-2 text-sm">
-          <span>Position on shelf</span>
+          <span>Move</span>
           <button
             onClick={() => onMove(-1)}
             disabled={!canMoveLeft}
+            title="earlier on this shelff"
             className="rounded border border-shelf-edge px-3 py-1 disabled:opacity-30"
         >
           ←
@@ -167,11 +168,28 @@ export default function ItemEditor({ item, onChange, onDelete, onClose, onMove, 
         <button
           onClick={() => onMove(1)}
           disabled={!canMoveRight}
+          title="Later on this shelf"
           className="rounded border border-shelf-edge px-3 py-1 disabled:opacity-30"
         >
           →
             
         </button>
+        <button 
+          onClick={() => onMoveShelf(-1)}
+          disabled={!canMoveUp}
+          title="To the shelf above"
+          className="rounded border border-shelf-edge px-3 py-1 disabled:opacity-30"
+          > 
+          ↑
+        </button>
+        <button
+          onClick={() => onMoveShelf(1)}
+          disabled={!canMoveDown}
+          title="To the shelf below"
+          className="rounded border border-shelf-edge px-3 py-1 disabled:opacity-30"
+          >
+            ↓
+          </button>
         </div>
 
 

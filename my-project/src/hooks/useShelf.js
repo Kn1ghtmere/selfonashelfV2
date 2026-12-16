@@ -57,6 +57,21 @@ export function useShelf(initial, storageKey) {
       }),
     )
 
+  const moveItemShelf = (itemId, dir) =>
+    setShelf((s) => {
+      const from = s.shelves.findIndex((sh) => sh.items.some((it) => it.id === itemId))
+      const to = from + dir
+      if (from === -1 || to < 0 || to >= s.shelves.length) return s
+      const item = s.shelves[from].items.find((it) => it.id === itemId)
+      return {
+        ...s,
+        shelves: s.shelves.map((sh, i) => {
+          if (i === from) return { ...sh, items: sh.items.filter((it) => it.id !== itemId) }
+          if (i === to) return { ...sh, items: [...sh.items, item] }
+          return sh
+        }),
+      }
+    })
   
   const addShelf = () =>
     setShelf((s) => ({
@@ -71,5 +86,5 @@ export function useShelf(initial, storageKey) {
 
   const updateShelf = (changes) => setShelf((s) => ({ ...s, ...changes}))
 
-  return { shelf, addItem, updateItem, removeItem, moveItem, addShelf, updateShelf, removeShelf }
+  return { shelf, addItem, updateItem, removeItem, moveItem, addShelf, updateShelf, removeShelf, moveItemShelf}
 }

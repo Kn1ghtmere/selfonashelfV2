@@ -71,6 +71,11 @@ export default function Shelf({ items, onOpen, onAdd, openId }) {
                            </button>
 
                     )}
+                    {onAdd && items.length === 0 && (
+                        <span className="self-center text-sm text-faded">
+                            Click + to add to your first item
+                        </span>
+                    )}
                 </div>
         </div>
 
