@@ -11,6 +11,8 @@ import { useState } from 'react'
 import EmbedResizer from './EmbedResizer'
 import { toEmbedUrl } from '../lib/embedUrl'
 import IconSelect from './IconSelect'
+import GalleryEditor from './GalleryEditor'
+
 
 
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
@@ -136,6 +138,10 @@ export default function ItemEditor({ item, onChange, onDelete, onClose, onMove, 
 
         {item.type === 'book' && (
           <BookEditor content={item.content} onChange={(content) => onChange({ content })} />
+        )}
+
+        {item.type === 'gallery' && (
+          <GalleryEditor content={item.content} onChange={(content) => onChange({ content })} />
         )}
 
         {(item.type === 'link' || item.type === 'embed') && (
