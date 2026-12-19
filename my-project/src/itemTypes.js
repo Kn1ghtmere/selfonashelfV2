@@ -12,4 +12,5 @@ export const itemTypes = {
     gallery: { label: 'Gallery', View: GalleryView, empty: { images: [] } },
     link: { label: 'Link (opens new tab)', View: LinkView, empty: { url: ''}, open: 'tab'},
     embed: {label: 'Embed (opens as popup, can be vid music site etc)', View: EmbedView, empty: { url: ''} },
+    boom: {label: 'Explosion (no popup)', View: () => null, empty: {}, open: 'none'},
 }

@@ -20,8 +20,8 @@ export const defaultShelf = {
       items: [
         { id: 'book1', type: 'book', icon: 'book', title: 'The Knights Journey', behavior:{ tooltip: 'a product of my boredom dont read', sound: 'assets/sounds/book.wav'}, content: { pages: knightsJourney } },
         { id: 'scroll1', type: 'image', icon: 'scroll', title: 'Scroll', content: { src: 'assets/scrollcontainer.png' }, behavior:{ tooltip: 'it rhymes tho', sound: 'assets/sounds/scroll.wav'} },
-        { id: 'poem1', type: 'poem', icon: 'musicpage', title: "My thoughts weren't what you sought", content: haytham, behavior: { tooltip: 'dont ask me who he is', sound: 'ahem.mp3'} },
-        { id: 'drawing', type: 'image', icon: 'drawframe', title: 'Drawing', content: { src: 'assets/drawing.png' }, behavior: { tooltip: 'is it good?', sound: 'tada.mp3'} },
+        { id: 'poem1', type: 'poem', icon: 'musicpage', title: "My thoughts weren't what you sought", content: haytham, behavior: { tooltip: 'dont ask me who he is', sound: 'assets/sounds/ahem.mp3'} },
+        { id: 'drawing', type: 'image', icon: 'drawframe', title: 'Drawing', content: { src: 'assets/drawing.png' }, behavior: { tooltip: 'is it good?', sound: 'assets/sounds/tada.mp3'} },
         { id: 'camera', type: 'gallery', icon: 'assets/camera1.png', title: 'Camera roll', behavior:{ tooltip: 'random pics from my cam roll', sound: 'assets/sounds/camera.ogg'}, 
         content: { images: cam },},
         { id: 'pijoncage', type:'image', icon: 'assets/pijoncage.png', title: 'pijon cage', behavior: { tooltip: 'a wise bird used to live here', sound: 'assets/sounds/pigeon.mp3'}, content: {src: 'assets/openscrol.png', width: 55}},
@@ -29,7 +29,15 @@ export const defaultShelf = {
         content: { images: cat}}
       ],
     },
-    { id: 'shelf-2', items: [{ id: 'book2', type: 'book', icon: 'book', title: 'Coming soon', content: { pages: [] } }] },
-    { id: 'shelf-3', items: [{ id: 'book3', type: 'book', icon: 'book', title: 'Coming soon', content: { pages: [] } }] },
+    {
+      id: 'shelf-2',
+      items: [
+        { id: 'leeza', type: 'embed', icon: 'assets/hourlgass.png', title: 'Promodoro timer', behavior: { tooltip: 'my fren made it, i like it', sound: 'assets/sounds/clock.mp3'}, content: { url: 'https://pomofocus-app1.vercel.app'},},
+        { id: 'dino', type:'embed', icon: 'assets/dino.png', title:'portfolio', behavior: { tooltips: 'my other kinda portfolio', sound: 'assets/sounds/dino.mp3'}, content: {url: 'https://kn1ghtmere.me'}},
+        { id: 'minecraft', type: 'boom', icon: 'assets/minecraft.png', title: 'Minecraft', behavior:{ tooltip: 'i love this game', sound: 'assets/sounds/creeper.mp3'}, content: {},},
+
+      ]
+    }
+
   ],
 }

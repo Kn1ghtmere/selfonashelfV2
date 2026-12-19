@@ -7,6 +7,7 @@ import Banner from './Banner'
 import { itemTypes } from '../itemTypes'
 import { isHttps } from '../lib/validate'
 import { playSound } from '../lib/playSound'
+import { boom } from '../lib/boom'
 
 
 export default function ShelfView({ shelf,editor }) {
@@ -15,6 +16,7 @@ export default function ShelfView({ shelf,editor }) {
 
   const handleOpen = (item) => {
     playSound(item.behavior?.sound)
+    if (item.type === 'boom') boom()
     const mode = item.behavior?.open ?? itemTypes[item.type]?.open ?? 'modal'
     if (mode === 'tab' && isHttps(item.content?.url)) {
       window.open(item.content.url, '_blank', 'noopener,noreferrer')
