@@ -12,7 +12,7 @@ export function EmbedFrame({ src, title, style}) {
             referrerPolicy="strict-origin-when-cross-origin"
             loading="lazy"
             style={style}
-            className="block w-full rounded bg-black"
+            className="block w-full rounded bg-white"
 
         />
     )

@@ -35,7 +35,9 @@ export const defaultShelf = {
         { id: 'leeza', type: 'embed', icon: 'assets/hourlgass.png', title: 'Promodoro timer', behavior: { tooltip: 'my fren made it, i like it', sound: 'assets/sounds/clock.mp3'}, content: { url: 'https://pomofocus-app1.vercel.app'},},
         { id: 'dino', type:'embed', icon: 'assets/dino.png', title:'portfolio', behavior: { tooltips: 'my other kinda portfolio', sound: 'assets/sounds/dino.mp3'}, content: {url: 'https://kn1ghtmere.me'}},
         { id: 'minecraft', type: 'boom', icon: 'assets/minecraft.png', title: 'Minecraft', behavior:{ tooltip: 'i love this game', sound: 'assets/sounds/creeper.mp3'}, content: {},},
-
+        { id: 'fonts', type: 'embed', icon: 'assets/quill.png', title: 'fonts', behavior: { tooltips: 'hows ur handwriting', sound: 'assets/sounds/book.wav'}, content: {url: 'https://fonts-nu-three.vercel.app/fonts.html'}},
+        { id: 'game', type: 'embed', icon: 'assets/ship.png', title: 'game', behavior: { tooltip: 'A game i made, click to play', sound: 'assets/sounds/dino.mp3'}, content: {url: 'https://itch.io/embed-upload/20588114?color=3f2832'},},
+        { id: 'omnitrix', type: '', icon: 'assets/Ominitrix.png', title: 'omnitrix', behavior: {tooltip: 'ITS HERO TIMEE', altIcon: 'assets/omnitrixopen.png', altOn: 'hover'}}
       ]
     }
 
