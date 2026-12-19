@@ -5,7 +5,9 @@ const VOLUME = 0.6
 let current = null
 
 export function playSound(url) {
-    if(!isHttps(url)) return
+    const ok = typeof url === 'string' && (isHttps(url) || url.startsWith('assets/'))
+
+    if(!ok) return
     try {
         current?.pause()
         const audio = new Audio(url)

@@ -5,7 +5,7 @@ import { playSound } from '../lib/playSound'
 const field = 'mt-1 w-full rounded border border-shelf-edge bg-white/60 px-2 py-1'
 
 export default function SoundField({ value, onChange}) {
-    const ok = !value || isHttps(value)
+    const ok = !value || isHttps(value) || value.startsWith('assets/')
 
 
     return (
