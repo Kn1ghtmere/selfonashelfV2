@@ -7,4 +7,4 @@ export const isHttps = (value) => {
 }
 
 export const isSafeImage = (value) =>
-    !value || value.startsWith('assets/') || isHttps(value)
+    !value || value.startsWith('assets/') || isHttps(value) || value.startsWith('mailto:')

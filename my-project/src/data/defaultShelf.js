@@ -39,6 +39,16 @@ export const defaultShelf = {
         { id: 'game', type: 'embed', icon: 'assets/ship.png', title: 'game', behavior: { tooltip: 'A game i made, click to play', sound: 'assets/sounds/dino.mp3'}, content: {url: 'https://itch.io/embed-upload/20588114?color=3f2832'},},
         { id: 'omnitrix', type: '', icon: 'assets/Ominitrix.png', title: 'omnitrix', behavior: {tooltip: 'ITS HERO TIMEE', altIcon: 'assets/omnitrixopen.png', altOn: 'hover', flash: true, open: 'none'}}
       ]
+    },
+
+    {
+      id: 'shelf-3',
+      items: [
+        { id: 'insta', type: 'link',icon: 'assets/insta.png',title:'instagram', behavior:{tooltip: 'it gets addictive sometimes', open: 'tab'}, content: {url: 'https://www.instagram.com/kn1ghtmere/'}},
+        { id: 'chess', type: 'link',icon: 'assets/pawn.png', title: 'chess', behavior: { tooltip: 'send me a chalenge', open: 'tab'}, content: {url: 'https://www.chess.com/member/kn1ghtmeere'}},
+        { id: 'discord', type: 'link',icon: 'assets/discord.png', title: 'discord', behavior: {tooltip: 'i basically live here', open: 'tab'}, content: {url: 'https://discord.com/users/872001251502587914'}},
+        { id: 'github', type: 'link',icon: 'assets/github.png', title: 'github', behavior:{tooltip: 'star my repos', open: 'tab'}, content: {url: 'https://github.com/Kn1ghtmere'}},
+      ]
     }
 
   ],
