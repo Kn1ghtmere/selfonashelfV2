@@ -12,6 +12,13 @@
   --color-page: #e7c5ad;
   --font-poem: 'Cormorant Upright', serif;
   --color-old-ink: #4a3728;
+  --animate-flash: flash 0.7s ease-out forwards;
+
+  @keyframes flash {
+    0% { opacity: 0;}
+    15% { opacity: 1;}
+    100% { opacity:0;}
+  }
 }
 
 body {

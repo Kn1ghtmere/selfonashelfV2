@@ -8,10 +8,13 @@ import { itemTypes } from '../itemTypes'
 import { isHttps } from '../lib/validate'
 import { playSound } from '../lib/playSound'
 import { boom } from '../lib/boom'
+import Flash from '../components/Flash'
+
 
 
 export default function ShelfView({ shelf,editor }) {
   const [openItem, setOpenItem] = useState(null)
+  const [flashing, setFlashing] = useState(false)
 
 
   const handleOpen = (item) => {
@@ -22,6 +25,12 @@ export default function ShelfView({ shelf,editor }) {
       window.open(item.content.url, '_blank', 'noopener,noreferrer')
       return
     }
+    if (item.behavior?.flash) {
+      setFlashing(true)
+      if (mode !== 'none') setTimeout(() => setOpenItem(item), 250)
+      return
+    }
+    if(mode === 'none') return
     setOpenItem(item)
   }
 
@@ -123,6 +132,10 @@ export default function ShelfView({ shelf,editor }) {
           <ModalContent item={openItem} />
         </Modal>
       )}
+
+
+      {flashing && <Flash onDone={() => setFlashing(false)} />}
+
     </div>
   )
 }
